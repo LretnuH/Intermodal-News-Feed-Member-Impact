@@ -1,0 +1,472 @@
+# IANA Daily Brief – feed list (member-impact version)
+# Edit this file on GitHub (pencil icon) to add, pause or tune sources.
+# Changes take effect on the next run.
+
+settings:
+  # Drop stories older than this, even if a feed has only just started listing them.
+  max_age_days: 4
+  # Summaries on the review page are cut to this many characters.
+  summary_chars: 320
+  # Each new story with a direct link has its article page read once: to fill
+  # in a missing summary and to look for IANA mentions. At most this many
+  # pages per run.
+  page_fetch_limit: 120
+  # How many days of stories the review page keeps under "Earlier this week".
+  keep_days: 5
+  # "New today" lists stories that arrived after this hour (Eastern, 24-hour
+  # clock) on the previous weekday, i.e. after the last day's picks were made.
+  pick_hour_et: 10
+  # How many times more the member-impact score counts than reader interest.
+  impact_multiplier: 2
+
+# "IANA in the news" box at the top of the page. A story goes there when its
+# headline, summary or (for direct links) full article text mentions any of
+# these. Short all-caps words match exact case only, so "Iana" the name doesn't.
+iana_terms:          # shown as "IANA"
+  - IANA
+  - Intermodal Association of North America
+iana_programs:       # shown by name
+  - UIIA
+iana_people:         # spokespeople whose quotes should be flagged
+  - Anne Reinke
+  - Paul Wasik
+  - Hal Pollard
+  - David Garofalo
+  - Andrew Sibold
+  - Debbie Sasko
+iana_ignore_if:      # these mean a different IANA (the internet one)
+  - Internet Assigned Numbers Authority
+  - ICANN
+
+# Stories from these sites are dropped (video and social pages, mostly).
+exclude_domains:
+  - youtube.com
+  - m.youtube.com
+  - facebook.com
+  - instagram.com
+  - tiktok.com
+
+# Stories matching any of these words are dropped from every source.
+exclude_keywords:
+  - sponsored
+  - webinar recording
+  - podcast episode
+  # passenger rail and transit stories that the rail searches pick up
+  - amtrak
+  - passenger
+  - commuter
+  - ridership
+  - light rail
+  - subway
+  - metro
+  - penn station
+
+# Stories matching these get a tag on the review page and sort higher.
+# Keep them specific: matching is whole-word, so "rail" won't match "trail".
+highlight_keywords:
+  - intermodal
+  - drayage
+  - chassis
+  - container
+  - class i
+  - railroad
+  - port
+  - union pacific
+  - norfolk southern
+  - bnsf
+  - csx
+  - cpkc
+  - cn
+  - tariff
+
+# ---------------------------------------------------------------------------
+# Member impact
+# ---------------------------------------------------------------------------
+# How much a story affects members. Stories sort by
+#     impact score x impact_multiplier + reader-interest (topic) score.
+# Matching is whole-word with an optional s/es plural. Short words in capitals
+# (US, FRA) match in capitals only. A match in the headline counts in full; a
+# match only in the summary counts half.
+
+# A category counts only when the story also mentions one of these, so "Fed
+# raises rates" isn't a freight story. A category can set its own `needs` list
+# instead, and an `unless` list of words that cancel it.
+impact_context:
+  - intermodal
+  - rail
+  - railroad
+  - railway
+  - train
+  - freight
+  - truck
+  - truckload
+  - trucker
+  - trucking
+  - truck driver
+  - motor carrier
+  - ocean carrier
+  - drayage
+  - chassis
+  - container
+  - port
+  - terminal
+  - vessel
+  - shipping
+  - shipper
+  - cargo
+  - logistics
+  - supply chain
+  - broker
+  - TEU
+  - STB
+  - FMC
+  - FMCSA
+  - FRA
+  - union pacific
+  - norfolk southern
+  - BNSF
+  - CSX
+  - CPKC
+  - canadian national
+
+impact:
+  - name: Rates & capacity
+    weight: 5
+    keywords: [rates, rate hike, rate increase, rate cut, spot rate, contract rate, freight rate, surcharge, fuel fee,
+      price increase, pricing, general rate increase, GRI, tender rejection, capacity, bid season, demurrage, detention,
+      per diem, accessorial, driver shortage, equipment shortage, chassis shortage]
+    unless: [interest rate, mortgage rate, tax rate, crash rate, on-time rate]
+  - name: Rules & deadlines
+    weight: 5
+    keywords: [rule, final rule, rulemaking, regulation, regulatory relief, regulator, deadline, takes effect, compliance,
+      comment period, mandate, requires, requirement, waiver, exemption, english proficiency, english language, non-domiciled,
+      CDL, ELD, hours of service, STB, FMC, FMCSA, FRA, CBP, court ruling, supreme court, legislation, AB5]
+  - name: Disruptions & labor
+    weight: 5
+    keywords: [strike, lockout, walkout, work stoppage, closure, shuts down, shutdown, congestion, congested, backlog,
+      delay, outage, cyberattack, derailment, derails, hurricane, winter storm, flooding, disruption, disrupt, embargo, blockade,
+      force majeure, import surge, strain, stranded, cargo theft, suspends, suspension, diversion, bridge collapse,
+      labor dispute, contract talks, impasse, tentative agreement, tentative labor agreement, collective bargaining agreement, labor agreement]
+    unless: [strikes deal, strikes a deal, strike a deal, strikes again]
+  - name: Service changes
+    weight: 4
+    keywords: [new service, new intermodal service, intermodal service, new lane, new route, service change, service alert,
+      service cut, service plan, schedule change, network change, intermodal network, reshapes, roll out, rolls out, launches service,
+      discontinue, discontinuance, abandonment, reroute, transit time, intermodal ramp, rail ramp, gate hours, opens terminal, new terminal, holiday schedule]
+  - name: Tariffs & customs
+    weight: 4
+    keywords: [tariff, import duty, import duties, customs duties, tariff refund, port fee, USMCA, section 301, section 232,
+      trade deal, trade war, de minimis, customs broker, customs rule, border delay, border crossing, mexican border]
+  - name: Big moves at major carriers
+    weight: 3
+    keywords: [merger, merge, acquire, acquires, acquisition, buys, takeover, bankruptcy, bankruptcies, layoff, restructuring,
+      steps down, step down, resigns, new ceo, names ceo, auditor, accounting turmoil, accounting firm, stock sinks, stock plunges, downgraded,
+      divest, spin off, shifts, letters of support, support letters, support statements, retaliation]
+    needs: [union pacific, UP, norfolk southern, NS, BNSF, CSX, CPKC, canadian national, CN, class i, j.b. hunt, jb hunt,
+      hub group, schneider, knight-swift, werner, landstar, c.h. robinson, xpo, old dominion, fedex, UPS, amazon, maersk, MSC,
+      hapag-lloyd, cma cgm, evergreen, COSCO, ONE, TRAC intermodal, flexi-van, DCLI, triton, trucking, truckload, trucking firm,
+      logistics firm]
+  - name: Demand & volumes
+    weight: 2
+    keywords: [intermodal volume, container volume, freight volume, cargo volume, rail traffic, freight demand, flat demand,
+      peak season, carload, carloading, import surge, record volume, cargo momentum, import, export, freight expectations,
+      shippers conditions]
+
+# Who a story affects. Shown as "Affects" labels and a filter on the page.
+# A story's impact score is multiplied by the highest weight among the groups
+# it names. All start at 1 (equal); set one to 1.5 to favor that group.
+member_groups:
+  - name: Railroads
+    weight: 1
+    keywords: [railroad, class i, short line, shortline, union pacific, norfolk southern, BNSF, CSX, CPKC, CN, canadian national,
+      rail traffic, rail freight, freight rail, STB, surface transportation board, FRA, federal railroad administration, train crew]
+  - name: Truckers & drayage
+    weight: 1
+    keywords: [trucking, trucker, truckload, truck driver, motor carrier, drayage, FMCSA, CDL, ELD, hours of service, truck parking,
+      schneider, knight-swift, werner, j.b. hunt, jb hunt]
+  - name: IMCs & 3PLs
+    weight: 1
+    keywords: [intermodal marketing company, 3pl, third-party logistics, freight broker, broker, hub group, j.b. hunt, jb hunt,
+      c.h. robinson, schneider, freight forwarder, domestic intermodal, logistics provider]
+  - name: Ports & ocean carriers
+    weight: 1
+    keywords: [port, seaport, marine terminal, container terminal, ocean carrier, ocean freight, shipping line, vessel, containership, longshore,
+      ILA, ILWU, dockworker, FMC, federal maritime commission, maersk, MSC, hapag-lloyd, cma cgm, import surge]
+  - name: Equipment providers
+    weight: 1
+    keywords: [chassis, container lessor, container leasing, equipment provider, TRAC intermodal, flexi-van, DCLI, triton,
+      reefer, 53-foot container, domestic container, per diem]
+
+# ---------------------------------------------------------------------------
+# Noise: stories dropped before they reach the page
+# ---------------------------------------------------------------------------
+# A story is dropped when its headline has one of the keywords, unless it also
+# has one of the `unless` words. The page lists what was dropped, and why, under
+# "Filtered out". Stories that mention IANA, and sources marked
+# `trusted: true`, are never dropped here.
+noise:
+  - name: Stock pages
+    keywords: [stock price, share price, stock forecast, stock analysis, stock comparison, stock quote, stock quotes, common stock,
+      market cap, price target, dividend, dividend stock, zacks, strong sell, strong buy, stock screener, fully valued,
+      undervalued, overvalued, every CSX investor, treasury shares, make money, simply wall st,
+      stocks to watch, stocks that could, stocks worth, lifts target, keeps buy, worth today, is worth]
+    unless: [restatement, auditor, bankruptcy, merger, STB]
+  - name: Police & traffic
+    keywords: [police, crash, collision, injured, shooting, stabbing, arrested, arrest, traffic stop, road closure, lane closure,
+      bus route, panic alarm, rolling slowdown, carabinieri, homicide, pedestrian]
+    unless: [derailment, cargo theft, freight train, truck driver, trucker, truckload, FMCSA, FRA, STB, union pacific, norfolk southern,
+      BNSF, CSX, CPKC, port of]
+  - name: Ads & market reports
+    keywords: [global forecast, market size, container supplier, leading intermodal container manufacture, demonstrates freight engineering]
+
+# Overseas stories: dropped when the headline or summary names one of these
+# places (or the outlet covers only overseas markets) and nothing in `keep_if`
+# gives it a North American angle.
+overseas:
+  places: [EU, european, europe, brussels, UK, U.K., britain, british, england, scotland, wales, ireland, irish, germany, german, france,
+    french, italy, italian, spain, spanish, madrid, barcelona, portugal, belgium, antwerp, netherlands, dutch, rotterdam, austria,
+    switzerland, swiss, brenner, poland, polish, czech, hungary, visegrad, romania, bulgaria, ruse, vidin, serbia, serbian, balkan, macedonia, scandinavian, DACH, paris, hanover, southampton, felixstowe, alpine, greece, greek, thessaloniki,
+    turkey, turkish, ankara, armenia, ukraine, ukrainian, russia, russian, sweden, swedish, gothenburg, norway, denmark, finland, lithuania,
+    latvia, estonia, trans-caspian, kazakhstan, uzbekistan, china, chinese, tianjin, yantian, xi'an, hong kong,
+    shanghai, japan, japanese, south korea, korean, taiwan, vietnam, hanoi, thailand, thai, laos, vientiane, malaysia, singapore,
+    indonesia, indonesian, yogyakarta, philippines, india, indian, mumbai, pakistan, bangladesh, sri lanka, australia, australian,
+    melbourne, sydney, new zealand, africa, african, nigeria, kenya, rwanda, egypt, morocco, israel, saudi, UAE, dubai, qatar,
+    brazil, brazilian, logistica, chile, argentina, peru, colombia, asia, asian]
+  outlets: [RailFreight.com, Loginfo24, HGV Ireland, MHD Supply Chain, MHD Supply Chain Solutions, Prime Mover Magazine, Vietnam.vn, inforMARE mobile, Table.Briefings]
+  keep_if: [US, U.S., USA, united states, america, american, north america, north american, canada, canadian, mexico, mexican, tariff,
+    trade deal, transpacific, trans-pacific, red sea, suez, panama canal, hormuz, strait of hormuz, global container, los angeles, long beach, oakland, seattle, tacoma,
+    vancouver, prince rupert, montreal, halifax, toronto, new york, new jersey, savannah, charleston, norfolk, houston, baltimore,
+    philadelphia, miami, new orleans, chicago, memphis, dallas, laredo, texas, california, class i, union pacific, norfolk southern,
+    BNSF, CSX, CPKC, STB, FMC, FMCSA, FRA, CBP]
+
+# Reader-interest topics, built from Real Magnet link-label clicks on past
+# issues (Dec 2026; see "Link label topic scoring.xlsx"). Each story is labeled
+# with every topic it matches, the review page can filter by topic, and stories
+# with higher total weight sort first within "New today" and "Earlier".
+# Matching works like highlight_keywords: whole word, optional s/es plural,
+# checked in the headline and summary. Raise a weight to push a topic up.
+# modifier: true adds its weight only to a story that already matches a real
+# topic, and isn't offered as a filter.
+topics:
+  - name: Canada & Mexico cross-border
+    weight: 5
+    keywords: [cross-border, canada, mexico, laredo, border crossing, canadian rail, mexican rail]
+  - name: Trade policy & tariffs
+    weight: 4
+    keywords: [tariff, trade deal, trade war, usmca, section 301, de minimis, nearshoring, reshoring, customs]
+  - name: Class I & short line railroads
+    weight: 3
+    keywords: [union pacific, bnsf, norfolk southern, csx, cpkc, canadian pacific, canadian national, class i, railroad, short line, shortline, rail merger, stb, surface transportation board]
+  - name: Freight demand & economic indicators
+    weight: 3
+    keywords: [intermodal volume, container volume, freight volume, rail traffic, carload, import, export, intermodal rates, freight rate, spot rate, inventories, inventory-to-sales, manufacturing, pmi, retail sales, peak season, freight recession, cass freight index]
+  - name: Regional
+    weight: 1
+    modifier: true
+    keywords: [southern california, southeast, chicago, midwest, california, east coast, pacific northwest, memphis]
+  - name: Intermodal providers, 3PLs & corporate strategy
+    weight: 3
+    keywords: [j.b. hunt, jb hunt, hub group, knight-swift, c.h. robinson, 3pl, acquisition, merger, earnings, amazon, e-commerce, warehouse, intermodal marketing company]
+  - name: Sustainability, emissions & energy
+    weight: 2
+    keywords: [sustainability, emissions, decarbonization, zero-emission, electric truck, electrification, carb, hydrogen, diesel price, renewable diesel, battery-electric, tesla semi]
+  - name: Ports & marine terminals
+    weight: 2
+    keywords: [port, marine terminal, container terminal, port authority, port of los angeles, port of long beach, port of new york, port of baltimore, panama canal, red sea, suez, port congestion, teu]
+  - name: Labor & workforce
+    weight: 2
+    keywords: [labor agreement, union contract, strike, ila, ilwu, teamsters, smart-td, collective bargaining, ab5, misclassification, workforce, pro act]
+  - name: Trucking, drayage & chassis
+    weight: 2
+    keywords: [drayage, chassis, motor carrier, trucking, truckload, fmcsa, truck parking, broker liability, freight broker, detention, demurrage, transload, appointment system]
+  - name: Technology, automation & AI
+    weight: 1
+    keywords: [autonomous, automation, artificial intelligence, ai, self-driving, technology, digital, visibility platform, tracking, innovation]
+  - name: Ocean carriers & shipping
+    weight: 1
+    keywords: [maersk, msc, hapag-lloyd, cma cgm, ocean carrier, shipping line, vessel, shipbuilding, alliance, transpacific, blank sailing, container rates]
+  - name: Security, risk & disruptions
+    weight: 1
+    keywords: [cargo theft, fraud, double brokering, cyberattack, disruption, hurricane, flooding, derailment, embargo, outage]
+  - name: Infrastructure, regulation & Congress
+    weight: 1
+    keywords: [infrastructure, grant, congress, senate, hearing, regulation, fmc, federal maritime commission, dot, legislation]
+
+sources:
+  # Dedicated intermodal feeds: low volume, high relevance, so no keyword filter.
+  - name: FreightWaves – Intermodal
+    url: https://www.freightwaves.com/news/category/news/intermodal/feed
+
+  - name: Progressive Railroading – Intermodal
+    url: https://www.progressiverailroading.com/intermodal/articlenewsrss.asp
+
+  # Broader feeds: only keep stories that mention at least one of these words.
+  - name: SupplyChainBrain – Rail & Intermodal
+    url: https://www.supplychainbrain.com/rss/topic/1144-rail-intermodal
+    require_any: [intermodal, rail, railroad, railway, drayage, chassis, container, port]
+
+  - name: Supply Chain Dive – Freight
+    url: https://www.supplychaindive.com/feeds/topic/freight/
+    require_any: [intermodal, rail, railroad, drayage, chassis, container, port]
+
+  # Railway Age blocks automated readers (HTTP 403 on Dec 7, 2026). Its stories
+  # still reach the page through the Google News searches below.
+  - name: Railway Age
+    url: https://www.railwayage.com/feed/
+    require_any: [intermodal, container, drayage, chassis, port]
+    active: false
+
+  # Bing News searches: each story comes with a short summary and the
+  # publisher's real link. When Bing and Google News find the same story, the
+  # page leads with Bing's version.
+  - name: Bing News – intermodal
+    url: https://www.bing.com/news/search?q=intermodal&format=rss
+
+  - name: Bing News – drayage
+    url: https://www.bing.com/news/search?q=drayage&format=rss
+
+  - name: Bing News – Class I railroads
+    url: https://www.bing.com/news/search?q=%22Class+I%22+railroad&format=rss
+    require_any: [intermodal, rail, railroad, railway, freight]
+
+  - name: Bing News – rail freight
+    url: https://www.bing.com/news/search?q=%22rail+freight%22&format=rss
+
+  - name: Bing News – container volumes
+    url: https://www.bing.com/news/search?q=%22container+volumes%22&format=rss
+
+  - name: Bing News – UP and NS merger
+    url: https://www.bing.com/news/search?q=Union+Pacific+Norfolk+Southern+merger&format=rss
+
+  # Searches for IANA itself, so coverage of the association isn't missed.
+  - name: Bing News – IANA
+    url: https://www.bing.com/news/search?q=%22Intermodal+Association+of+North+America%22&format=rss
+
+  - name: Google News – IANA
+    url: https://news.google.com/rss/search?q=%22Intermodal+Association+of+North+America%22+OR+%22IANA%22+intermodal+when:7d&hl=en-US&gl=US&ceid=US:en
+
+  # Google News searches: no login needed, and they cover many publications at
+  # once, so they supply most of the daily volume. The page shows each story's
+  # real publisher. "when:2d" limits results to the last two days.
+  # Links go through news.google.com and open the publisher's page in a browser.
+  - name: Google News – intermodal
+    url: https://news.google.com/rss/search?q=intermodal+when:2d&hl=en-US&gl=US&ceid=US:en
+
+  - name: Google News – drayage
+    url: https://news.google.com/rss/search?q=drayage+when:3d&hl=en-US&gl=US&ceid=US:en
+
+  - name: Google News – Class I railroads
+    url: https://news.google.com/rss/search?q=%22Class+I%22+railroad+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [intermodal, rail, railroad, railway, freight]
+
+  # Searches for the highest-weight topics and the subjects that affect members
+  # most. They're broad, so each keeps only stories that mention freight.
+  - name: Google News – cross-border
+    url: https://news.google.com/rss/search?q=%22cross-border%22+%28freight+OR+trucking+OR+rail%29+%28Mexico+OR+Canada%29+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Bing News – cross-border
+    url: https://www.bing.com/news/search?q=cross-border+freight+Mexico+Canada&format=rss
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Google News – tariffs
+    url: https://news.google.com/rss/search?q=tariffs+%28freight+OR+trucking+OR+ports+OR+%22supply+chain%22+OR+importers%29+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Bing News – tariffs
+    url: https://www.bing.com/news/search?q=tariffs+freight+imports&format=rss
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Google News – trucking rules
+    url: https://news.google.com/rss/search?q=%28FMCSA+OR+%22non-domiciled%22+OR+%22hours+of+service%22+OR+%22English+proficiency%22%29+%28trucking+OR+truckers+OR+carriers%29+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Bing News – trucking rules
+    url: https://www.bing.com/news/search?q=FMCSA+trucking+rule&format=rss
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Google News – port disruptions
+    url: https://news.google.com/rss/search?q=port+%28congestion+OR+strike+OR+closure+OR+backlog+OR+disruption%29+%28container+OR+terminal+OR+cargo%29+when:2d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Bing News – port disruptions
+    url: https://www.bing.com/news/search?q=port+congestion+container+terminal&format=rss
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Google News – labor
+    url: https://news.google.com/rss/search?q=%28ILA+OR+ILWU+OR+Teamsters+OR+%22rail+unions%22+OR+dockworkers%29+%28port+OR+rail+OR+freight+OR+trucking%29+%28contract+OR+strike+OR+agreement%29+when:3d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  - name: Bing News – labor
+    url: https://www.bing.com/news/search?q=rail+OR+port+union+contract+strike&format=rss
+    require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
+
+  # Regulators. The Federal Register publishes every rule, proposed rule and
+  # notice from these agencies. trusted: true means the noise rules and
+  # exclude_keywords don't apply; exclude_any drops routine paperwork instead.
+  - name: Federal Register – STB
+    url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=surface-transportation-board&order=newest
+    trusted: true
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee]
+
+  - name: Federal Register – FMC
+    url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-maritime-commission&order=newest
+    trusted: true
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee]
+
+  - name: Federal Register – FMCSA
+    url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-motor-carrier-safety-administration&order=newest
+    trusted: true
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee, exemption applications, qualification of drivers]
+
+  - name: Federal Register – FRA
+    url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-railroad-administration&order=newest
+    trusted: true
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee, passenger, amtrak]
+
+  - name: Federal Register – Customs
+    url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=u-s-customs-and-border-protection&order=newest
+    trusted: true
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee, archaeological, ethnological, commercial gauger, alien, immigration, visa, airport, traveler, passenger]
+
+  # News about those agencies, including their own press releases when indexed.
+  - name: Google News – regulators
+    url: https://news.google.com/rss/search?q=%28%22Surface+Transportation+Board%22+OR+%22Federal+Maritime+Commission%22+OR+%22Federal+Railroad+Administration%22+OR+%22Customs+and+Border+Protection%22+cargo%29+when:3d&hl=en-US&gl=US&ceid=US:en
+    require_any: [freight, shipping, port, trucking, rail, railroad, railway, intermodal, container, cargo, supply chain, vessel, STB, FMC]
+
+  # Candidates being tested
+  - name: FMCSA newsroom
+    url: https://www.fmcsa.dot.gov/newsroom.xml
+    trusted: true
+
+  - name: Customs trade news
+    url: https://www.cbp.gov/rss/trade
+    trusted: true
+
+  # Google Alerts (set up Dec 10, 2026 on Hunter's Google account, as-it-happens,
+  # News only, all results, delivered by RSS). Each story comes with a snippet
+  # and a direct link. Alerts don't name the publisher, so the page shows the
+  # site's address instead (name_from_link). To add one: create it at
+  # google.com/alerts with "Deliver to: RSS feed" and copy its RSS link here.
+  - name: Google Alert – intermodal
+    url: https://www.google.com/alerts/feeds/08122622951104475513/7949383021732950211
+    name_from_link: true
+
+  - name: Google Alert – IANA
+    url: https://www.google.com/alerts/feeds/08122622951104475513/4824269571154282404
+    name_from_link: true
+
+  - name: Google Alert – drayage
+    url: https://www.google.com/alerts/feeds/08122622951104475513/2856392113843239122
+    name_from_link: true
+
+  - name: Google Alert – chassis
+    url: https://www.google.com/alerts/feeds/08122622951104475513/2856392113843237362
+    name_from_link: true
+
+  - name: Google Alert – Class I railroads
+    url: https://www.google.com/alerts/feeds/08122622951104475513/5009038680119947473
+    name_from_link: true
+    require_any: [intermodal, rail, railroad, railway, freight]
+
+  # To pause a source without deleting it, add:  active: false

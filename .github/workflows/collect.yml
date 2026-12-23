@@ -1,0 +1,73 @@
+name: Collect stories
+
+on:
+  schedule:
+    # Every 3 hours on weekdays (UTC). GitHub often starts scheduled jobs late,
+    # sometimes by hours, so several runs a day keep the page fresh by morning.
+    # "New today" on the page doesn't depend on when the runs happen.
+    - cron: "47 */3 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # save data/seen.json and data/runs.json
+  pages: write      # publish the review page
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # the latest state, even if an earlier run just saved some
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Collect stories
+        run: python collect.py
+
+      # Saving the state also counts as repository activity, which keeps GitHub
+      # from switching off the schedule after 60 quiet days. If saving fails,
+      # the page still publishes.
+      - name: Save what was seen
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Collect $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      # GitHub's Pages service sometimes fails to find the upload ("Fetching
+      # artifact metadata failed"). Wait and try once more before giving up.
+      - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
