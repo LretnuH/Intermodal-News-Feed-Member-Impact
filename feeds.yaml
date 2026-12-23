@@ -97,6 +97,7 @@ impact_context:
   - railroad
   - railway
   - train
+  - locomotive
   - freight
   - truck
   - truckload
@@ -140,14 +141,14 @@ impact:
     weight: 5
     keywords: [rule, final rule, rulemaking, regulation, regulatory relief, regulator, deadline, takes effect, compliance,
       comment period, mandate, requires, requirement, waiver, exemption, english proficiency, english language, non-domiciled,
-      CDL, ELD, hours of service, STB, FMC, FMCSA, FRA, CBP, court ruling, supreme court, legislation, AB5]
+      CDL, ELD, hours of service, driving limit, STB, FMC, FMCSA, FRA, CBP, court ruling, supreme court, legislation, AB5]
   - name: Disruptions & labor
     weight: 5
     keywords: [strike, lockout, walkout, work stoppage, closure, shuts down, shutdown, congestion, congested, backlog,
       delay, outage, cyberattack, derailment, derails, hurricane, winter storm, flooding, disruption, disrupt, embargo, blockade,
       force majeure, import surge, strain, stranded, cargo theft, suspends, suspension, diversion, bridge collapse,
       labor dispute, contract talks, impasse, tentative agreement, tentative labor agreement, collective bargaining agreement, labor agreement]
-    unless: [strikes deal, strikes a deal, strike a deal, strikes again]
+    unless: [strikes deal, strikes a deal, strike a deal, strikes again, houthi, missile, projectile, airstrike, military strike, forces strike]
   - name: Service changes
     weight: 4
     keywords: [new service, new intermodal service, intermodal service, new lane, new route, service change, service alert,
@@ -217,7 +218,7 @@ noise:
     unless: [derailment, cargo theft, freight train, truck driver, trucker, truckload, FMCSA, FRA, STB, union pacific, norfolk southern,
       BNSF, CSX, CPKC, port of]
   - name: Ads & market reports
-    keywords: [global forecast, market size, container supplier, leading intermodal container manufacture, demonstrates freight engineering]
+    keywords: [global forecast, market forecast, market size, container supplier, leading intermodal container manufacture, demonstrates freight engineering]
 
 # Overseas stories: dropped when the headline or summary names one of these
 # places (or the outlet covers only overseas markets) and nothing in `keep_if`
@@ -229,7 +230,7 @@ overseas:
     turkey, turkish, ankara, armenia, ukraine, ukrainian, russia, russian, sweden, swedish, gothenburg, norway, denmark, finland, lithuania,
     latvia, estonia, trans-caspian, kazakhstan, uzbekistan, china, chinese, tianjin, yantian, xi'an, hong kong,
     shanghai, japan, japanese, south korea, korean, taiwan, vietnam, hanoi, thailand, thai, laos, vientiane, malaysia, singapore,
-    indonesia, indonesian, yogyakarta, philippines, india, indian, mumbai, pakistan, bangladesh, sri lanka, australia, australian,
+    indonesia, indonesian, yogyakarta, philippines, filipino, manila, parañaque, paradip, chennai, visakhapatnam, MoPSW, durban, piraeus, cádiz, cadiz, napier, azerbaijan, somali, india, indian, mumbai, pakistan, bangladesh, sri lanka, australia, australian,
     melbourne, sydney, new zealand, africa, african, nigeria, kenya, rwanda, egypt, morocco, israel, saudi, UAE, dubai, qatar,
     brazil, brazilian, logistica, chile, argentina, peru, colombia, asia, asian]
   outlets: [RailFreight.com, Loginfo24, HGV Ireland, MHD Supply Chain, MHD Supply Chain Solutions, Prime Mover Magazine, Vietnam.vn, inforMARE mobile, Table.Briefings]
@@ -398,7 +399,7 @@ sources:
     require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
 
   - name: Bing News – labor
-    url: https://www.bing.com/news/search?q=rail+OR+port+union+contract+strike&format=rss
+    url: https://www.bing.com/news/search?q=dockworkers+rail+union+contract&format=rss
     require_any: [freight, shipping, shipper, port, trucking, truck, trucker, rail, railroad, intermodal, container, supply chain, logistics, cargo, customs broker, drayage, warehouse]
 
   # Regulators. The Federal Register publishes every rule, proposed rule and
@@ -407,7 +408,7 @@ sources:
   - name: Federal Register – STB
     url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=surface-transportation-board&order=newest
     trusted: true
-    exclude_any: [information collection, sunshine act, privacy act, advisory committee]
+    exclude_any: [information collection, sunshine act, privacy act, advisory committee, acquisition exemption, operation exemption, control exemption]
 
   - name: Federal Register – FMC
     url: https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-maritime-commission&order=newest
@@ -434,11 +435,9 @@ sources:
     url: https://news.google.com/rss/search?q=%28%22Surface+Transportation+Board%22+OR+%22Federal+Maritime+Commission%22+OR+%22Federal+Railroad+Administration%22+OR+%22Customs+and+Border+Protection%22+cargo%29+when:3d&hl=en-US&gl=US&ceid=US:en
     require_any: [freight, shipping, port, trucking, rail, railroad, railway, intermodal, container, cargo, supply chain, vessel, STB, FMC]
 
-  # Candidates being tested
-  - name: FMCSA newsroom
-    url: https://www.fmcsa.dot.gov/newsroom.xml
-    trusted: true
-
+  # FMCSA's newsroom feed blocks automated readers (HTTP 403 on Dec 23, 2026),
+  # FMC's hasn't updated since 2024, and STB and FRA don't list one. The search
+  # above covers their news.
   - name: Customs trade news
     url: https://www.cbp.gov/rss/trade
     trusted: true

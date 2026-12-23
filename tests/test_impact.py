@@ -51,6 +51,8 @@ def test_no_words_means_no_pattern():
     ("FRA finalizes crew rule targeting Mexico border rail delays, cargo theft", "Rules & deadlines"),
     ("Intermodal: Tariffs and port fees return to focus as shipping enters 2027", "Tariffs & customs"),
     ("West Coast import surge strains Chicago intermodal terminals", "Disruptions & labor"),
+    ("Qualification and Certification of Locomotive Engineers and Conductors; English Language Proficiency", "Rules & deadlines"),
+    ("Oregon Allows 12-Hour Driving Limits for Qualifying Intrastate Truckers", "Rules & deadlines"),
     ("Teamsters Canada Rail Conference says it is at impasse in negotiations with CN", "Disruptions & labor"),
     ("Hub Group stock sinks 20% as auditor EY exits amid accounting turmoil", "Big moves at major carriers"),
     ("November intermodal volumes post strong annual gains, reports IANA", "Demand & volumes"),
@@ -60,6 +62,7 @@ def test_headline_gets_its_impact_category(scorer, title, category):
 
 
 @pytest.mark.parametrize("title", [
+    "US Forces Strike, Disable Panama-Flagged Cargo Ship in Gulf of Oman",
     "Logistics Property Company closes 431,000-square-foot industrial lease in Oak Forest",
     "CSX unveils 200th anniversary locomotive",
     "Hanson will be new Lake Superior Railroad Museum director",
@@ -105,6 +108,9 @@ def test_config_without_impact_block_scores_zero():
     ("2 injured in multi-vehicle crash in Brampton", "Police & traffic"),
     ("Road closures disrupt bus routes near intermodal hub, Belle Glade FL", "Police & traffic"),
     ("New EU rules would allow larger trucks on cross-border routes", "Overseas"),
+    ("Port congestion seen to ease after launch of Parañaque Container Exchange", "Overseas"),
+    ("Durban port vessel backlog falls to eight, but recovery may take until March 2027", "Overseas"),
+    ("Paradip Port Opens New Terminal To Tackle Rake Shortage, Ease Congestion", "Overseas"),
     ("Maersk lowers intermodal fuel fees in the UK and Ireland", "Overseas"),
     ("Melbourne intermodal terminal gets biosecurity approval", "Overseas"),
     ("China's Xi'an operates over 6,000 China-Europe freight trains this year", "Overseas"),
@@ -121,6 +127,7 @@ def test_noise_is_filtered_with_a_reason(noise, title, reason):
     "Union Pacific derailment closes main line, police say",
     "Truck driver shortage: police enforcement of English rule sidelines drivers, FMCSA says",
     "Freight Right warns of potential year-end surge in China–US freight rates",
+    "12-week Trigon strike at Prince Rupert port ends",
     "Red Sea diversions keep Asia container rates high",
     "China tariffs to rise on January 1",
     "Domestic intermodal rates to rise further despite flat demand forecast",
